@@ -1,6 +1,6 @@
 import { suggestExchangeRate } from './currency.js';
 
-export const STORAGE_KEY = 'mifinanza_ni_data_v1';
+export const STORAGE_KEY = 'peso_data_v1';
 
 export const DEFAULT_INCOME_CATEGORIES = [
   'Salario',
@@ -514,9 +514,9 @@ export function loadAppData() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
-      const sample = createSampleData();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(sample));
-      return sample;
+      const empty = createEmptyData();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(empty));
+      return empty;
     }
     const parsed = JSON.parse(raw);
     const settings = migrateSettings(parsed?.settings);
@@ -544,7 +544,7 @@ export function loadAppData() {
       receivables: Array.isArray(parsed?.receivables) ? parsed.receivables : [],
     };
   } catch {
-    return createSampleData();
+    return createEmptyData();
   }
 }
 
