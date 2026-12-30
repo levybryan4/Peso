@@ -25,8 +25,8 @@ Aplicación web progresiva (**PWA**) 100% gratuita, privada y de código abierto
 1. Instala [Node.js (LTS)](https://nodejs.org/).
 2. Clona el repositorio e instala dependencias:
    ```bash
-   git clone https://github.com/TU_USUARIO/peso.git
-   cd peso
+   git clone https://github.com/levybryan4/Peso.git
+   cd Peso
    npm install
    npm run dev
    ```
