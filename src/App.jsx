@@ -7,10 +7,10 @@ import {
   CreditCard,
   HandCoins,
   Settings,
-  Wallet,
   RefreshCw,
   Smartphone,
 } from 'lucide-react';
+import PesoLogo from './components/PesoLogo';
 import Dashboard from './components/Dashboard';
 import TransactionsView from './components/TransactionsView';
 import BudgetsView from './components/BudgetsView';
@@ -115,7 +115,7 @@ export default function App() {
     const key = `mifinanza_notified_${new Date().toISOString().slice(0, 10)}`;
     if (sessionStorage.getItem(key)) return;
     const first = alerts[0];
-    sendBrowserNotification(`MiFinanza: ${first.title}`, first.message).then((sent) => {
+    sendBrowserNotification(`Peso: ${first.title}`, first.message).then((sent) => {
       if (sent) sessionStorage.setItem(key, '1');
     });
   }, [settings.notificationsEnabled, alerts]);
@@ -409,7 +409,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `mifinanza-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `peso-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -447,10 +447,10 @@ export default function App() {
       <aside className="sidebar">
         <div className="brand">
           <div className="brand-icon">
-            <Wallet size={21} />
+            <PesoLogo size={28} />
           </div>
           <div>
-            <div className="brand-name">MiFinanza</div>
+            <div className="brand-name">Peso</div>
             <span className="brand-sub">{brandSubtitle}</span>
           </div>
         </div>

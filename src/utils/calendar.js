@@ -28,7 +28,7 @@ function buildVEvent({ uid, title, description, dateStr, recurringMonthly = true
 
   const lines = [
     'BEGIN:VEVENT',
-    `UID:${uid}@mifinanza.app`,
+    `UID:${uid}@peso.app`,
     `DTSTAMP:${stamp}`,
     `DTSTART;VALUE=DATE:${start}`,
     `DTEND;VALUE=DATE:${end}`,
@@ -56,7 +56,7 @@ function triggerDownloadICS(filename, events) {
   const content = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//MiFinanza//Control Financiero Personal//ES',
+    'PRODID:-//Peso//Control Financiero Personal//ES',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     ...events,
@@ -91,7 +91,7 @@ export function downloadDebtICS(debt, remainingMonths = 12) {
           debt.currency
         )}\nSaldo actual: ${formatCurrency(remaining, debt.currency)}\nTasa anual: ${
           debt.interestRate || 0
-        }%\nGenerado por MiFinanza`,
+        }%\nGenerado por Peso`,
         dateStr: debt.dueDate,
         recurringMonthly: remainingMonths > 1,
         count: remainingMonths,
@@ -115,7 +115,7 @@ export function downloadDebtICS(debt, remainingMonths = 12) {
 
   if (events.length === 0) return;
   const safeName = (debt.name || 'deuda').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-  triggerDownloadICS(`mifinanza-${safeName}.ics`, events);
+  triggerDownloadICS(`peso-${safeName}.ics`, events);
 }
 
 /**
@@ -156,7 +156,7 @@ export function downloadAllDebtsICS(debts) {
     }
   }
   if (events.length === 0) return false;
-  triggerDownloadICS(`mifinanza-calendario-pagos.ics`, events);
+  triggerDownloadICS(`peso-calendario-pagos.ics`, events);
   return true;
 }
 
@@ -178,7 +178,7 @@ export function buildGoogleCalendarUrl(debt, kind = 'payment') {
     : `Pago ${debt.name} (${formatCurrency(quota, debt.currency)})`;
 
   const details = isCutOff
-    ? `Fecha de corte mensual de tu tarjeta ${debt.name} (${debt.creditor || ''}). Registrado desde MiFinanza.`
+    ? `Fecha de corte mensual de tu tarjeta ${debt.name} (${debt.creditor || ''}). Registrado desde Peso.`
     : `Acreedor: ${debt.creditor || 'N/A'} | Cuota: ${formatCurrency(
         quota,
         debt.currency
@@ -212,7 +212,7 @@ export function downloadReceivableICS(rec, metrics) {
 
   const lines = [
     'BEGIN:VEVENT',
-    `UID:cobro-${rec.id}@mifinanza.app`,
+    `UID:cobro-${rec.id}@peso.app`,
     `DTSTAMP:${stamp}`,
     `DTSTART;VALUE=DATE:${start}`,
     `DTEND;VALUE=DATE:${end}`,
@@ -221,7 +221,7 @@ export function downloadReceivableICS(rec, metrics) {
       `Persona: ${rec.debtorName}\nConcepto: ${concept}\nCuota: ${formatCurrency(
         quota,
         rec.currency
-      )}\nSaldo pendiente: ${formatCurrency(metrics.remaining, rec.currency)}\nGenerado por MiFinanza`
+      )}\nSaldo pendiente: ${formatCurrency(metrics.remaining, rec.currency)}\nGenerado por Peso`
     )}`,
   ];
 
@@ -241,7 +241,7 @@ export function downloadReceivableICS(rec, metrics) {
   );
 
   const safeName = (rec.debtorName || 'cobro').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-  triggerDownloadICS(`mifinanza-cobro-${safeName}.ics`, [lines.join('\r\n')]);
+  triggerDownloadICS(`peso-cobro-${safeName}.ics`, [lines.join('\r\n')]);
 }
 
 /**

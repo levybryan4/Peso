@@ -1,4 +1,4 @@
-name: Desplegar MiFinanza en GitHub Pages
+name: Desplegar Peso en GitHub Pages
 
 on:
   push:

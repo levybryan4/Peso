@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mifinanza-pwa-v3';
+const CACHE_NAME = 'peso-pwa-v1';
 const CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {

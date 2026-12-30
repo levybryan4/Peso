@@ -34,7 +34,7 @@ export function exportTransactionsCSV(transactions) {
       tx.currency || '',
       tx.type === 'income' ? Number(tx.amount).toFixed(2) : (-Number(tx.amount)).toFixed(2),
     ]);
-  downloadCSV(`mifinanza-movimientos-${getTodayISO()}.csv`, headers, rows);
+  downloadCSV(`peso-movimientos-${getTodayISO()}.csv`, headers, rows);
 }
 
 export function exportDebtsCSV(debts) {
@@ -66,7 +66,7 @@ export function exportDebtsCSV(debts) {
     d.dueDate || '',
     d.notes || '',
   ]);
-  downloadCSV(`mifinanza-deudas-${getTodayISO()}.csv`, headers, rows);
+  downloadCSV(`peso-deudas-${getTodayISO()}.csv`, headers, rows);
 }
 
 export function exportSavingsCSV(goals) {
@@ -84,7 +84,7 @@ export function exportSavingsCSV(goals) {
       g.deadline || '',
     ];
   });
-  downloadCSV(`mifinanza-ahorros-${getTodayISO()}.csv`, headers, rows);
+  downloadCSV(`peso-ahorros-${getTodayISO()}.csv`, headers, rows);
 }
 
 export function exportReceivablesCSV(receivables) {
@@ -127,6 +127,6 @@ export function exportReceivablesCSV(receivables) {
       m.statusLabel,
     ];
   });
-  downloadCSV(`mifinanza-cobros-${getTodayISO()}.csv`, headers, rows);
+  downloadCSV(`peso-cobros-${getTodayISO()}.csv`, headers, rows);
 }
 

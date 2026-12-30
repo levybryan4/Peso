@@ -82,8 +82,8 @@ export default function SettingsModal({
       setLocal((prev) => ({ ...prev, notificationsEnabled: true }));
       onUpdateSettings({ notificationsEnabled: true });
       sendBrowserNotification(
-        'MiFinanza — Notificaciones activadas',
-        'Te avisaremos cuando tengas pagos de tarjetas o préstamos próximos a vencer.'
+        'Peso — Notificaciones activadas',
+        'Te avisaremos cuando tengas pagos o cobros próximos a vencer.'
       );
     }
   };
@@ -100,7 +100,7 @@ export default function SettingsModal({
         setImportError('');
         onClose();
       } catch {
-        setImportError('El archivo no es un respaldo JSON válido de MiFinanza.');
+        setImportError('El archivo no es un respaldo JSON válido de Peso.');
       }
     };
     reader.readAsText(file);

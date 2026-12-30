@@ -1,4 +1,4 @@
-# MiFinanza — Control Financiero Personal (Open Source)
+# Peso — Control Financiero Personal (Open Source)
 
 Aplicación web progresiva (**PWA**) 100% gratuita, privada y de código abierto para administrar tus finanzas personales **sin cuentas, sin anuncios y sin suscripciones**. Todos tus datos se guardan localmente en tu navegador (`localStorage`).
 
@@ -25,8 +25,8 @@ Aplicación web progresiva (**PWA**) 100% gratuita, privada y de código abierto
 1. Instala [Node.js (LTS)](https://nodejs.org/).
 2. Clona el repositorio e instala dependencias:
    ```bash
-   git clone https://github.com/TU_USUARIO/mifinanza-app.git
-   cd mifinanza-app
+   git clone https://github.com/TU_USUARIO/peso.git
+   cd peso
    npm install
    npm run dev
    ```

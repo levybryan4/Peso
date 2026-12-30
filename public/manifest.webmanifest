@@ -1,12 +1,12 @@
 {
-  "name": "MiFinanza — Control Financiero Personal",
-  "short_name": "MiFinanza",
+  "name": "Peso — Control Financiero Personal",
+  "short_name": "Peso",
   "description": "App gratuita, privada y de código abierto para gestionar ingresos, gastos, presupuestos, ahorros, deudas y cobros en Android, iPhone y PC.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b0e14",
-  "theme_color": "#10b981",
+  "background_color": "#ffffff",
+  "theme_color": "#0f172a",
   "orientation": "portrait-primary",
   "categories": ["finance", "productivity"],
   "icons": [
